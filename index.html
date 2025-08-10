@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Huzaif — Futuristic Portfolio</title>
+
+  <!-- Tailwind Play CDN (dev only, no build step) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Marked (markdown to HTML) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- Google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark" class="text-white">
+
+  <!-- canvas: animated particles -->
+  <canvas id="particles"></canvas>
+
+  <!-- Topbar -->
+  <header class="container flex items-center justify-between py-6">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-xl glass flex items-center justify-center text-xl font-bold text-white/90"
+           style="background:linear-gradient(135deg, rgba(45,212,191,0.14), rgba(59,130,246,0.06)); border:1px solid rgba(45,212,191,0.12)">
+        HU
+      </div>
+      <div>
+        <div class="text-sm text-gray-300">Huzaif</div>
+        <div class="text-xs text-gray-500">Futuristic Data Scientist</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button id="themeToggle" class="glass px-3 py-2 rounded-md flex items-center gap-2">
+        <svg id="moon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <span class="text-sm hidden md:inline">Toggle Theme</span>
+      </button>
+      <a href="#contact" class="px-3 py-2 rounded-md bg-gradient-to-r from-cyan-500 to-teal-400 text-black font-semibold hidden md:inline">Contact</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="container grid gap-10">
+    <section class="grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight neon">
+          Hi, I’m <span class="text-cyan-300">Huzaif</span> — <span class="text-white/90">A Futuristic Data Scientist</span>
+        </h1>
+        <p class="mt-4 text-gray-300 max-w-xl">Shaping the future with code, data, and design. I build data-driven products, ML systems and elegant dashboards with a sci-fi aesthetic.</p>
+
+        <div class="mt-6 flex gap-3">
+          <a href="#projects" class="glass px-4 py-2 rounded-md hover:scale-105 transition transform">View Projects</a>
+          <a href="#" class="glass px-4 py-2 rounded-md border border-cyan-500 text-cyan-300 hover:bg-cyan-500 hover:text-black transition">Download CV</a>
+          <a href="#contact" class="glass px-4 py-2 rounded-md">Contact</a>
+        </div>
+
+        <!-- small profile / cards -->
+        <div class="mt-8 grid grid-cols-2 gap-4">
+          <div class="glass p-4 rounded-xl">
+            <div class="text-sm text-gray-400">Role</div>
+            <div class="font-semibold">Data Scientist</div>
+          </div>
+          <div class="glass p-4 rounded-xl">
+            <div class="text-sm text-gray-400">Location</div>
+            <div class="font-semibold">Uttar Pradesh, India</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- avatar + holographic card -->
+      <div class="relative p-6 rounded-2xl glass-border glass" style="min-height:320px;">
+        <div style="position:absolute; inset:0; background:linear-gradient(120deg, rgba(45,212,191,0.02), transparent); mix-blend-mode:screen; pointer-events:none;"></div>
+        <div class="flex flex-col items-center justify-center h-full">
+          <div class="w-40 h-40 rounded-full glass flex items-center justify-center" style="border:1px solid rgba(255,255,255,0.04);">
+            <!-- animated avatar (SVG + CSS) -->
+            <svg viewBox="0 0 200 200" class="w-32 h-32" role="img" aria-label="avatar">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#06b6d4"/>
+                  <stop offset="1" stop-color="#7c3aed"/>
+                </linearGradient>
+              </defs>
+              <g>
+                <circle cx="100" cy="80" r="34" fill="url(#g1)" style="filter:blur(0.2px)"></circle>
+                <rect x="40" y="120" width="120" height="40" rx="10" fill="rgba(255,255,255,0.03)"></rect>
+              </g>
+            </svg>
+            </div>
+            <div class="mt-4 text-center">
+              <div class="font-semibold">Huzaif</div>
+              <div class="text-sm text-gray-400">Sci-fi dashboards & ML</div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="grid md:grid-cols-3 gap-6 items-start">
+      <div class="md:col-span-2 glass p-6 rounded-xl">
+        <h2 class="text-2xl font-semibold mb-2">About Me</h2>
+        <p class="text-gray-300">Shaping the future with code, data, and design. I build production-ready ML models, interactive dashboards, and delightful interfaces — all with an emphasis on clean UX and futuristic visual language.</p>
+        <div class="mt-4 grid sm:grid-cols-2 gap-4">
+          <div class="glass p-4 rounded-lg hover:translate-y-[-6px] transition"> <div class="text-sm text-gray-400">Mission</div> <div class="font-semibold">Shaping the future with code, data, and design.</div></div>
+          <div class="glass p-4 rounded-lg hover:translate-y-[-6px] transition"> <div class="text-sm text-gray-400">Interests</div> <div class="font-semibold">ML, Visualizations, Cloud</div></div>
+        </div>
+      </div>
+
+      <!-- quick facts / skills snapshot -->
+      <aside class="glass p-6 rounded-xl">
+        <h3 class="text-lg font-semibold mb-4">Quick Skills</h3>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm text-gray-400"><span>React</span><span>90%</span></div>
+            <div class="w-full bg-white/3 h-2 rounded-full mt-1 overflow-hidden"><div style="width:90%" class="h-full bg-gradient-to-r from-cyan-400 to-violet-400"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm text-gray-400"><span>Python</span><span>86%</span></div>
+            <div class="w-full bg-white/3 h-2 rounded-full mt-1 overflow-hidden"><div style="width:86%" class="h-full bg-gradient-to-r from-cyan-400 to-violet-400"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm text-gray-400"><span>AWS</span><span>72%</span></div>
+            <div class="w-full bg-white/3 h-2 rounded-full mt-1 overflow-hidden"><div style="width:72%" class="h-full bg-gradient-to-r from-cyan-400 to-violet-400"></div></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SKILLS: radial rings -->
+    <section id="skills" class="grid md:grid-cols-3 gap-6">
+      <div class="glass p-6 rounded-xl">
+        <h2 class="text-xl font-semibold mb-4">Skills</h2>
+        <p class="text-gray-400 mb-4">Categorized skills and progress rings.</p>
+        <div class="grid grid-cols-3 gap-4 justify-items-center">
+          <!-- ring -->
+          <svg class="w-20 h-20" viewBox="0 0 36 36">
+            <path d="M18 2a16 16 0 1 0 0 32 16 16 0 0 0 0-32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="3" />
+            <path d="M18 2a16 16 0 1 0 0 32 16 16 0 0 0 0-32" fill="none" stroke="url(#g)" stroke-width="3" stroke-dasharray="90 100" stroke-linecap="round" />
+            <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+            <text x="18" y="20" font-size="5" text-anchor="middle" fill="white">90</text>
+          </svg>
+          <svg class="w-20 h-20" viewBox="0 0 36 36">
+            <path d="M18 2a16 16 0 1 0 0 32 16 16 0 0 0 0-32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="3" />
+            <path d="M18 2a16 16 0 1 0 0 32 16 16 0 0 0 0-32" fill="none" stroke="url(#g2)" stroke-width="3" stroke-dasharray="86 100" stroke-linecap="round" />
+            <defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+            <text x="18" y="20" font-size="5" text-anchor="middle" fill="white">86</text>
+          </svg>
+          <svg class="w-20 h-20" viewBox="0 0 36 36">
+            <path d="M18 2a16 16 0 1 0 0 32 16 16 0 0 0 0-32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="3" />
+            <path d="M18 2a16 16 0 1 0 0 32 16 16 0 0 0 0-32" fill="none" stroke="url(#g3)" stroke-width="3" stroke-dasharray="72 100" stroke-linecap="round" />
+            <defs><linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+            <text x="18" y="20" font-size="5" text-anchor="middle" fill="white">72</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- categories -->
+      <div class="col-span-2 glass p-6 rounded-xl">
+        <h3 class="text-lg font-semibold mb-4">Categories</h3>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-lg glass">
+            <div class="text-sm text-gray-400">Frontend</div>
+            <div class="font-semibold">React, Tailwind, HTML, CSS</div>
+          </div>
+          <div class="p-4 rounded-lg glass">
+            <div class="text-sm text-gray-400">Backend</div>
+            <div class="font-semibold">Node, Flask, FastAPI</div>
+          </div>
+          <div class="p-4 rounded-lg glass">
+            <div class="text-sm text-gray-400">Data Science</div>
+            <div class="font-semibold">Python, Pandas, Scikit-Learn</div>
+          </div>
+          <div class="p-4 rounded-lg glass">
+            <div class="text-sm text-gray-400">DevOps</div>
+            <div class="font-semibold">AWS, Docker, CI/CD</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="glass p-6 rounded-xl">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-semibold">Projects</h2>
+        <div class="flex gap-2">
+          <button class="px-3 py-1 rounded-md glass filterBtn active" data-filter="all">All</button>
+          <button class="px-3 py-1 rounded-md glass filterBtn" data-filter="web">Web</button>
+          <button class="px-3 py-1 rounded-md glass filterBtn" data-filter="ml">ML</button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid md:grid-cols-3 gap-6 mt-6">
+        <!-- project cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="grid md:grid-cols-2 gap-6">
+      <div class="glass p-6 rounded-xl">
+        <h2 class="text-xl font-semibold mb-4">Education</h2>
+        <div class="relative">
+          <div class="absolute left-2 top-0 bottom-0 w-1 bg-gradient-to-b from-cyan-400 to-violet-400 rounded"></div>
+          <div class="pl-6 space-y-6">
+            <div class="pt-2">
+              <div class="text-sm text-gray-400">2020 — 2024</div>
+              <div class="font-semibold">B.Tech — Computer Science</div>
+              <div class="text-gray-300 text-sm">Kamla Nehru Institute</div>
+            </div>
+            <div>
+              <div class="text-sm text-gray-400">2025</div>
+              <div class="font-semibold">Certified Data Scientist</div>
+              <div class="text-gray-300 text-sm">DataMinds</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass p-6 rounded-xl">
+        <h3 class="text-lg font-semibold mb-3">Certifications</h3>
+        <div class="flex gap-3 flex-wrap">
+          <div class="p-3 rounded-lg glass">AWS</div>
+          <div class="p-3 rounded-lg glass">Kaggle</div>
+          <div class="p-3 rounded-lg glass">TensorFlow</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog" class="glass p-6 rounded-xl">
+      <h2 class="text-2xl font-semibold">Blog</h2>
+      <div class="mt-4 grid md:grid-cols-3 gap-4" id="blogGrid">
+        <!-- blog cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="glass p-6 rounded-xl">
+      <h2 class="text-2xl font-semibold">Contact</h2>
+      <form id="contactForm" class="grid grid-cols-1 gap-4 max-w-xl mt-4">
+        <div class="field glass p-2 rounded-md">
+          <input id="name" placeholder=" " required />
+          <label for="name">Your name</label>
+        </div>
+        <div class="field glass p-2 rounded-md">
+          <input id="email" placeholder=" " type="email" required />
+          <label for="email">Your email</label>
+        </div>
+        <div class="field glass p-2 rounded-md">
+          <textarea id="message" placeholder=" " rows="4" required></textarea>
+          <label for="message">Message</label>
+        </div>
+        <div class="flex gap-3 items-center">
+          <button type="submit" class="px-4 py-2 rounded-md bg-gradient-to-r from-cyan-400 to-violet-400 text-black font-semibold">Send</button>
+          <div id="contactStatus" class="text-sm text-gray-300"></div>
+        </div>
+      </form>
+
+      <div class="mt-6 flex gap-4">
+        <a class="glass px-3 py-2 rounded-md" href="mailto:youremail@example.com">Email</a>
+        <a class="glass px-3 py-2 rounded-md" href="#" target="_blank">GitHub</a>
+        <a class="glass px-3 py-2 rounded-md" href="#" target="_blank">LinkedIn</a>
+      </div>
+    </section>
+
+    <footer class="text-center text-sm text-gray-500 py-10">© <span id="year"></span> Huzaif — Futuristic Portfolio</footer>
+  </main>
+
+  <!-- Project modal -->
+  <div id="modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50">
+    <div class="glass p-6 rounded-xl max-w-3xl w-full">
+      <button id="closeModal" class="mb-4 kbd">Close</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
